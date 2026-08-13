@@ -8,8 +8,8 @@ export class ProductResponseDto {
   @ApiProperty()
   storeId!: string;
 
-  @ApiProperty()
-  categoryId!: string;
+  @ApiProperty({ example: 'Milk Tea' })
+  categoryName!: string;
 
   @ApiProperty({ example: 'Bubble Milk Tea' })
   name!: string;

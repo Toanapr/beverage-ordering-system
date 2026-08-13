@@ -42,13 +42,6 @@ export class CreateProductDto {
   @IsOptional()
   @IsString()
   @MaxLength(255)
-  @Matches(
-    /^\/uploads\/products\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(jpg|png|webp)$/,
-    {
-      message:
-        'imageUrl must be a product image URL returned by the upload endpoint',
-    },
-  )
   imageUrl?: string;
 
   @ApiPropertyOptional({ enum: ProductStatus, default: ProductStatus.ACTIVE })

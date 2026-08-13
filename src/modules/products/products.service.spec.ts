@@ -37,6 +37,16 @@ describe('ProductsService', () => {
     store: null,
   };
 
+  const mockCategory: Category = {
+    id: 'category-1',
+    storeId: 'store-1',
+    name: 'Milk Tea',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    store: null as any,
+    products: [],
+  };
+
   const mockProduct: Product = {
     id: 'product-1',
     storeId: 'store-1',
@@ -49,7 +59,20 @@ describe('ProductsService', () => {
     createdAt: new Date(),
     updatedAt: new Date(),
     store: null as any,
-    category: null as any,
+    category: mockCategory,
+  };
+
+  const mockProductResponse = {
+    id: 'product-1',
+    storeId: 'store-1',
+    categoryName: 'Milk Tea',
+    name: 'Matcha Milk Tea',
+    description: 'Matcha latte size M',
+    price: 35000,
+    imageUrl: null,
+    status: ProductStatus.ACTIVE,
+    createdAt: mockProduct.createdAt,
+    updatedAt: mockProduct.updatedAt,
   };
 
   beforeEach(async () => {
@@ -102,7 +125,7 @@ describe('ProductsService', () => {
           }),
         }),
       );
-      expect(result.items).toEqual([mockProduct]);
+      expect(result.items).toEqual([mockProductResponse]);
       expect(result.meta.totalItems).toBe(1);
     });
 
@@ -129,7 +152,7 @@ describe('ProductsService', () => {
           }),
         }),
       );
-      expect(result.items).toEqual([mockProduct]);
+      expect(result.items).toEqual([mockProductResponse]);
     });
 
     it('should throw BadRequestException if STAFF manually passes a storeId', async () => {
@@ -177,7 +200,7 @@ describe('ProductsService', () => {
       const result = await service.findById('product-1');
 
       expect(repository.findById).toHaveBeenCalledWith('product-1');
-      expect(result).toEqual(mockProduct);
+      expect(result).toEqual(mockProductResponse);
     });
 
     it('should throw NotFoundException if product is not found', async () => {
@@ -191,7 +214,7 @@ describe('ProductsService', () => {
 
   describe('create', () => {
     it('should create a product in the staff assigned store', async () => {
-      categoryRepository.findOne.mockResolvedValue({ id: 'category-1' });
+      categoryRepository.findOne.mockResolvedValue(mockCategory);
       repository.create.mockResolvedValue(mockProduct);
 
       const result = await service.create('store-1', {
@@ -212,13 +235,13 @@ describe('ProductsService', () => {
         imageUrl: null,
         status: ProductStatus.ACTIVE,
       });
-      expect(result).toEqual(mockProduct);
+      expect(result).toEqual(mockProductResponse);
     });
 
     it('should persist the uploaded image URL when one is provided', async () => {
       const imageUrl =
         '/uploads/products/550e8400-e29b-41d4-a716-446655440000.jpg';
-      categoryRepository.findOne.mockResolvedValue({ id: 'category-1' });
+      categoryRepository.findOne.mockResolvedValue(mockCategory);
       repository.create.mockResolvedValue({ ...mockProduct, imageUrl });
 
       await service.create('store-1', {
@@ -291,7 +314,7 @@ describe('ProductsService', () => {
       expect(result).toMatchObject({
         name: mockProduct.name,
         price: mockProduct.price,
-        categoryId: mockProduct.categoryId,
+        categoryName: 'Milk Tea',
         status: ProductStatus.OUT_OF_STOCK,
       });
     });

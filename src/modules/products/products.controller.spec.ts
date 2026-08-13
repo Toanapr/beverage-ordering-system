@@ -52,7 +52,7 @@ const mockStaff: User = {
 const mockProduct: any = {
   id: 'product-1',
   storeId: 'store-1',
-  categoryId: 'category-1',
+  categoryName: 'Milk Tea Category',
   name: 'Milk Tea',
   description: null,
   price: 35000,

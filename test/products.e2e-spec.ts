@@ -375,7 +375,8 @@ describe('Products (Integration)', () => {
 
       expectSuccessEnvelope(response.body);
       expect(response.body.data.storeId).toBe(storeIdA);
-      expect(response.body.data.categoryId).toBe(categoryIdA);
+      expect(response.body.data.categoryName).toBe('Coffee');
+      expect(response.body.data.categoryId).toBeUndefined();
       expect(response.body.data.price).toBe(0);
       expect(response.body.data.status).toBe('active');
       createdProductId = response.body.data.id;

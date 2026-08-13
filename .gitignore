@@ -57,6 +57,8 @@ pids
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 /MyContext
+/documents/html
+/documents/review
 
 # Uploaded files
 /uploads

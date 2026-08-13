@@ -28,6 +28,7 @@ export class ProductRepository implements IProductRepository {
   ): Promise<[Product[], number]> {
     const { skip, take, sortBy, sortOrder, filter } = options;
     const qb = this.typeOrmRepository.createQueryBuilder('product');
+    qb.leftJoinAndSelect('product.category', 'category');
 
     if (filter.storeId) {
       qb.andWhere('product.storeId = :storeId', { storeId: filter.storeId });
@@ -51,7 +52,10 @@ export class ProductRepository implements IProductRepository {
 
   async findById(id: string): Promise<Product | null> {
     try {
-      return await this.typeOrmRepository.findOne({ where: { id } });
+      return await this.typeOrmRepository.findOne({
+        where: { id },
+        relations: { category: true },
+      });
     } catch {
       return null;
     }
@@ -62,7 +66,10 @@ export class ProductRepository implements IProductRepository {
     storeId: string,
   ): Promise<Product | null> {
     try {
-      return await this.typeOrmRepository.findOne({ where: { id, storeId } });
+      return await this.typeOrmRepository.findOne({
+        where: { id, storeId },
+        relations: { category: true },
+      });
     } catch {
       return null;
     }
@@ -84,6 +91,7 @@ export class ProductRepository implements IProductRepository {
     const qb = this.typeOrmRepository.createQueryBuilder('product');
 
     qb.innerJoin('product.store', 'store');
+    qb.leftJoinAndSelect('product.category', 'category');
     qb.andWhere('store.isOpen = :isOpen', { isOpen: true });
     qb.andWhere('store.isLocked = :isLocked', { isLocked: false });
     qb.andWhere('product.status = :status', { status: ProductStatus.ACTIVE });
@@ -114,6 +122,7 @@ export class ProductRepository implements IProductRepository {
     try {
       const qb = this.typeOrmRepository.createQueryBuilder('product');
       qb.innerJoin('product.store', 'store');
+      qb.leftJoinAndSelect('product.category', 'category');
       qb.where('product.id = :id', { id });
       qb.andWhere('product.status = :status', { status: ProductStatus.ACTIVE });
       qb.andWhere('store.isOpen = :isOpen', { isOpen: true });
